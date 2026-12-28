@@ -46,6 +46,7 @@
   import NightlyTasksSettings from './NightlyTasksSettings.svelte';
   import NotificationSettings from './NotificationSettings.svelte';
   import ServerSettings from './ServerSettings.svelte';
+  import TakeoutImportSettings from './TakeoutImportSettings.svelte';
   import ThemeSettings from './ThemeSettings.svelte';
   import TrashSettings from './TrashSettings.svelte';
   import UserSettings from './UserSettings.svelte';
@@ -163,6 +164,13 @@
       subtitle: $t('admin.storage_template_settings_description'),
       key: 'storage-template',
       icon: mdiFolderOutline,
+    },
+    {
+      component: TakeoutImportSettings,
+      title: $t('admin.takeout_import_settings'),
+      subtitle: $t('admin.takeout_import_settings_description'),
+      key: 'takeout-import',
+      icon: mdiBackupRestore,
     },
     {
       component: ThemeSettings,

@@ -171,6 +171,8 @@ export const QueryKeys = {
   // tags
   tags: () => ['tags'],
   tagsForAssets: (params: { assetIds: string[] }) => [...QueryKeys.tags(), 'assets', 'search', params],
+  takeoutImports: () => ['takeout-imports'],
+  takeoutImport: ({ id }: { id: string }) => [...QueryKeys.takeoutImports(), id],
 
   // timeline
   timeBuckets: (params: Parameters<typeof getTimeBuckets>[0]) => ['timeline', 'buckets', params],

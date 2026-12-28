@@ -77,6 +77,8 @@ export const Resource = {
   stacks: () => '/stacks',
   stack: ({ id }: IdParams) => `/stacks/${id}`,
 
+  takeoutImport: ({ id }: IdParams) => `/takeout-imports/${id}`,
+
   adminOnboarding: () => '/system-metadata/admin-onboarding',
 
   tags: () => '/tags',

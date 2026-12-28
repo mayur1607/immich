@@ -41,6 +41,7 @@ export interface Events {
   on_new_release: (event: ReleaseEventV1) => void;
   on_session_delete: (sessionId: string) => void;
   on_notification: (notification: NotificationDto) => void;
+  takeout_import_progress: (data: { importId: string; uploaded: number }) => void;
 
   AppRestartV1: (event: AppRestartEvent) => void;
 

@@ -74,6 +74,7 @@ import { SyncCheckpointRepository } from 'src/repositories/sync-checkpoint.repos
 import { SyncRepository } from 'src/repositories/sync.repository.js';
 import { SystemMetadataRepository } from 'src/repositories/system-metadata.repository.js';
 import { TagRepository } from 'src/repositories/tag.repository.js';
+import { TakeoutImportRepository } from 'src/repositories/takeout-import.repository.js';
 import { TelemetryRepository } from 'src/repositories/telemetry.repository.js';
 import { TrashRepository } from 'src/repositories/trash.repository.js';
 import { UserRepository } from 'src/repositories/user.repository.js';
@@ -302,6 +303,7 @@ export type ServiceOverrides = {
   syncCheckpoint: SyncCheckpointRepository;
   systemMetadata: SystemMetadataRepository;
   tag: TagRepository;
+  takeoutImport: TakeoutImportRepository;
   telemetry: TelemetryRepository;
   trash: TrashRepository;
   user: UserRepository;
@@ -396,8 +398,8 @@ export const getMocks = () => {
     syncCheckpoint: automock(SyncCheckpointRepository),
     systemMetadata: newSystemMetadataRepositoryMock(),
     // systemMetadata: automock(SystemMetadataRepository, { strict: false }),
-    // eslint-disable-next-line no-sparse-arrays
     tag: automock(TagRepository, { args: [, loggerMock], strict: false }),
+    takeoutImport: automock(TakeoutImportRepository, { strict: false }),
     telemetry: newTelemetryRepositoryMock(),
     trash: automock(TrashRepository),
     user: automock(UserRepository, { strict: false }),
@@ -487,6 +489,7 @@ export const newTestService = <T extends BaseService>(
     overrides.sync || (mocks.sync as unknown as SyncRepository),
     overrides.syncCheckpoint || (mocks.syncCheckpoint as unknown as SyncCheckpointRepository),
     overrides.systemMetadata || (mocks.systemMetadata as unknown as SystemMetadataRepository),
+    overrides.takeoutImport || (mocks.takeoutImport as unknown as TakeoutImportRepository),
     overrides.tag || (mocks.tag as unknown as TagRepository),
     overrides.telemetry || (mocks.telemetry as unknown as TelemetryRepository),
     overrides.trash || (mocks.trash as unknown as TrashRepository),

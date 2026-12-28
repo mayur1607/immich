@@ -237,6 +237,7 @@ const AdminConfigSchemaWithVisibility = z
         workflow: AdminConfigJobSettingsSchema,
         editor: AdminConfigJobSettingsSchema,
         integrityCheck: AdminConfigJobSettingsSchema,
+        takeout: AdminConfigJobSettingsSchema,
       })
       .meta({ id: 'AdminConfigJobDto' }),
     logging: z
@@ -451,6 +452,18 @@ const AdminConfigSchemaWithVisibility = z
         watch: z.object({ enabled: configBool.describe('Enabled') }).meta({ id: 'AdminConfigLibraryWatchDto' }),
       })
       .meta({ id: 'AdminConfigLibraryDto' }),
+    takeoutImport: z
+      .object({
+        enabled: configBool.describe('Whether Google Takeout import is enabled').meta({ visibility: Admin }),
+        maxParts: z.int().min(1).max(1000).describe('Maximum number of Takeout parts').meta({ visibility: Admin }),
+        bandwidthLimitMbps: z
+          .int()
+          .min(0)
+          .nullable()
+          .describe('Bandwidth limit in Mbps, null means unlimited')
+          .meta({ visibility: Admin }),
+      })
+      .meta({ id: 'AdminConfigTakeoutImportDto' }),
     notifications: z
       .object({ smtp: AdminConfigSmtpSchema, apprise: AdminConfigAppriseSchema })
       .meta({ id: 'AdminConfigNotificationsDto' }),
@@ -763,6 +776,7 @@ export const defaults = Object.freeze<SystemConfig>({
     workflow: { concurrency: 5 },
     editor: { concurrency: 2 },
     integrityCheck: { concurrency: 1 },
+    takeout: { concurrency: 1 },
   },
   logging: {
     enabled: true,
@@ -902,6 +916,11 @@ export const defaults = Object.freeze<SystemConfig>({
     watch: {
       enabled: false,
     },
+  },
+  takeoutImport: {
+    enabled: false,
+    maxParts: 200,
+    bandwidthLimitMbps: null,
   },
   server: {
     externalDomain: '',

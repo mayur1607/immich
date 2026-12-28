@@ -227,6 +227,15 @@ export interface INightlyJob extends IBaseJob {
   nightly?: boolean;
 }
 
+export interface ITakeoutDownloadJob extends IBaseJob {
+  importId: string;
+  partIndex: number;
+}
+
+export interface ITakeoutImportJob extends IBaseJob {
+  importId: string;
+}
+
 export type EmailImageAttachment = {
   filename: string;
   path: string;
@@ -332,6 +341,10 @@ export type JobItem =
   // Storage Template
   | { name: JobName.StorageTemplateMigration; data?: IBaseJob }
   | { name: JobName.StorageTemplateMigrationSingle; data: IEntityJob }
+
+  // Takeout Import
+  | { name: JobName.TakeoutDownload; data: ITakeoutDownloadJob }
+  | { name: JobName.TakeoutImport; data: ITakeoutImportJob }
 
   // Migration
   | { name: JobName.FileMigrationQueueAll; data?: IBaseJob }

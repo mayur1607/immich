@@ -895,6 +895,7 @@ export enum QueueName {
   Search = 'search',
   Sidecar = 'sidecar',
   Library = 'library',
+  Takeout = 'takeout',
   Notification = 'notifications',
   BackupDatabase = 'backupDatabase',
   Ocr = 'ocr',
@@ -914,6 +915,23 @@ export enum QueueJobStatus {
 }
 
 export const QueueJobStatusSchema = z.enum(QueueJobStatus).describe('Queue job status').meta({ id: 'QueueJobStatus' });
+
+export enum TakeoutImportStatus {
+  Validating = 'validating',
+  Queued = 'queued',
+  Downloading = 'downloading',
+  WaitingForSession = 'waiting_for_session',
+  Importing = 'importing',
+  Completed = 'completed',
+  Failed = 'failed',
+  Cancelled = 'cancelled',
+  Interrupted = 'interrupted',
+}
+
+export const TakeoutImportStatusSchema = z
+  .enum(TakeoutImportStatus)
+  .describe('Takeout import status')
+  .meta({ id: 'TakeoutImportStatus' });
 
 export enum JobName {
   AssetDelete = 'AssetDelete',
@@ -986,6 +1004,9 @@ export enum JobName {
 
   StorageTemplateMigration = 'StorageTemplateMigration',
   StorageTemplateMigrationSingle = 'StorageTemplateMigrationSingle',
+
+  TakeoutDownload = 'TakeoutDownload',
+  TakeoutImport = 'TakeoutImport',
 
   TagCleanup = 'TagCleanup',
 

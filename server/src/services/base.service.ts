@@ -61,6 +61,7 @@ import { SyncCheckpointRepository } from 'src/repositories/sync-checkpoint.repos
 import { SyncRepository } from 'src/repositories/sync.repository.js';
 import { SystemMetadataRepository } from 'src/repositories/system-metadata.repository.js';
 import { TagRepository } from 'src/repositories/tag.repository.js';
+import { TakeoutImportRepository } from 'src/repositories/takeout-import.repository.js';
 import { TelemetryRepository } from 'src/repositories/telemetry.repository.js';
 import { TrashRepository } from 'src/repositories/trash.repository.js';
 import { UserRepository } from 'src/repositories/user.repository.js';
@@ -138,6 +139,7 @@ export const BASE_SERVICE_DEPENDENCIES = [
   SyncCheckpointRepository,
   SystemMetadataRepository,
   TagRepository,
+  TakeoutImportRepository,
   TelemetryRepository,
   TrashRepository,
   UserRepository,
@@ -192,6 +194,7 @@ export class BaseService {
     protected ocrRepository: OcrRepository,
     protected partnerRepository: PartnerRepository,
     protected passkeyRepository: PasskeyRepository,
+    protected takeoutImportRepository: TakeoutImportRepository,
     protected personRepository: PersonRepository,
     protected personUserRepository: PersonUserRepository,
     protected pluginRepository: PluginRepository,
@@ -271,6 +274,7 @@ export class BaseService {
       ctx.ocrRepository,
       ctx.partnerRepository,
       ctx.passkeyRepository,
+      ctx.takeoutImportRepository,
       ctx.personRepository,
       ctx.personUserRepository,
       ctx.pluginRepository,
